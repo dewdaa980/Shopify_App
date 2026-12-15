@@ -1,0 +1,67 @@
+{% assign offers = shop.metafields.custom.swisse_offers.value %}
+
+{% if request.page_type == 'cart' and offers.gift != blank %}
+  <swisse-cart-offers
+    data-gift="{{ offers.gift | escape }}"
+    data-root="{{ routes.root_url | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <p data-status role="status" aria-live="polite"></p>
+
+    <div data-upsells hidden>
+      <h2>Choose your Swisse add-ons</h2>
+
+      {% for addon in offers.addons %}
+        <div class="swisse-offer-row">
+          <span>{{ addon.title | escape }}</span>
+
+          <button
+            type="button"
+            data-variant="{{ addon.id | escape }}"
+            data-price="{{ addon.price | escape }}"
+          >
+            Add for ₹{{ addon.price | escape }}
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  </swisse-cart-offers>
+{% endif %}
+
+{% stylesheet %}
+  swisse-cart-offers {
+    display: block;
+  }
+
+  swisse-cart-offers [hidden] {
+    display: none;
+  }
+
+  swisse-cart-offers [data-status]:empty {
+    display: none;
+  }
+
+  .swisse-offer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .swisse-offer-row button {
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 8px 14px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Swisse cart offers",
+  "target": "section",
+  "javascript": "swisse-offers.js",
+  "settings": []
+}
+{% endschema %}
